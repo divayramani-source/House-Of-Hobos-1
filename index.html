@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <link href="https://media.base44.com/images/public/69bafadfbfae2749f58157da/818f19fea_logo.png" rel="icon" type="image/svg+xml"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <link href="/manifest.json" rel="manifest"/>
+  <title>
+   House of Hobos
+  </title>
+  <script crossorigin="" src="/assets/index-BQXX9nNr.js" type="module">
+  </script>
+  <link crossorigin="" href="/assets/index-BDNVQBzm.css" rel="stylesheet"/>
+  <script type="module">
+   if (window.self === window.top) {
+  let lastPath = "";
+  function getPageNameFromPath(path) {
+    const segments = path.split("/").filter(Boolean);
+    return segments[0] || null;
+  }
+  function trackPageView() {
+    const path = window.location.pathname;
+    if (path === lastPath) return;
+    lastPath = path;
+    const pageName = getPageNameFromPath(path) || "home";
+    const appId = "69bafadfbfae2749f58157da";
+    if (!appId) return;
+    fetch(`/app-logs/${appId}/log-user-in-app/${pageName}`, {
+      method: "POST",
+    }).catch(() => {});
+  }
+  const originalPushState = history.pushState.bind(history);
+  history.pushState = function (...args) {
+    originalPushState(...args);
+    trackPageView();
+  };
+  const originalReplaceState = history.replaceState.bind(history);
+  history.replaceState = function (...args) {
+    originalReplaceState(...args);
+    trackPageView();
+  };
+  window.addEventListener("popstate", trackPageView);
+  trackPageView();
+}
+  </script>
+  <meta content="A digital scrapbook for our community café, celebrating art, conversation, and comfort with a retro, DIY-hippie soul." name="description"/>
+  <meta content="House of Hobos" property="og:title"/>
+  <meta content="A digital scrapbook for our community café, celebrating art, conversation, and comfort with a retro, DIY-hippie soul." property="og:description"/>
+  <meta content="https://media.base44.com/images/public/69bafadfbfae2749f58157da/818f19fea_logo.png/v1/fill/w_1200,h_630/818f19fea_logo.png" property="og:image"/>
+  <meta content="https://hobo-home-vibes.base44.app" property="og:url"/>
+  <meta content="website" property="og:type"/>
+  <meta content="House of Hobos" property="og:site_name"/>
+  <meta content="House of Hobos" name="twitter:title"/>
+  <meta content="A digital scrapbook for our community café, celebrating art, conversation, and comfort with a retro, DIY-hippie soul." name="twitter:description"/>
+  <meta content="https://media.base44.com/images/public/69bafadfbfae2749f58157da/818f19fea_logo.png/v1/fill/w_1200,h_630/818f19fea_logo.png" name="twitter:image"/>
+  <meta content="summary_large_image" name="twitter:card"/>
+  <meta content="https://hobo-home-vibes.base44.app" name="twitter:url"/>
+  <meta content="yes" name="mobile-web-app-capable"/>
+  <meta content="black" name="apple-mobile-web-app-status-bar-style"/>
+  <meta content="House of Hobos" name="apple-mobile-web-app-title"/>
+  <link href="https://hobo-home-vibes.base44.app" rel="canonical"/>
+  <script async="true" data-app-id="69bafadfbfae2749f58157da" data-platform-url="https://app.base44.com" src="/static/js/badge.js">
+  </script>
+ </head>
+ <body>
+  <div id="root">
+  </div>
+ </body>
+</html>
